@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>تعلم HTML</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0d0f1a;
+      --card: #141726;
+      --accent: #e8622a;
+      --accent2: #f5a623;
+      --text: #eef0f8;
+      --muted: #8a90b0;
+      --border: #252a42;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px 80px;
+      overflow-x: hidden;
+    }
+
+    /* Background grid */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(232,98,42,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(232,98,42,0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+      z-index: 0;
+    }
+
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 700px;
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      margin-bottom: 50px;
+      animation: fadeDown 0.7s ease both;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(232,98,42,0.15);
+      border: 1px solid rgba(232,98,42,0.4);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 6px 18px;
+      border-radius: 100px;
+      margin-bottom: 20px;
+    }
+
+    header h1 {
+      font-size: clamp(2.2rem, 6vw, 3.5rem);
+      font-weight: 900;
+      line-height: 1.1;
+      background: linear-gradient(135deg, var(--text) 40%, var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    header p {
+      color: var(--muted);
+      margin-top: 14px;
+      font-size: 1rem;
+    }
+
+    /* Cards grid */
+    .cards {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 30px;
+      cursor: pointer;
+      transition: border-color 0.25s, transform 0.2s, box-shadow 0.25s;
+      animation: fadeUp 0.6s ease both;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 4px; height: 100%;
+      background: linear-gradient(180deg, var(--accent), var(--accent2));
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+
+    .card:hover {
+      border-color: rgba(232,98,42,0.5);
+      transform: translateX(-4px);
+      box-shadow: 0 8px 40px rgba(232,98,42,0.1);
+    }
+
+    .card:hover::before { opacity: 1; }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 0;
+    }
+
+    .icon {
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      background: rgba(232,98,42,0.12);
+      border: 1px solid rgba(232,98,42,0.25);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .card-tag {
+      margin-right: auto;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--accent2);
+      background: rgba(245,166,35,0.1);
+      border: 1px solid rgba(245,166,35,0.2);
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+
+    /* Description panel */
+    .card-desc {
+      display: none;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      animation: expand 0.3s ease;
+    }
+
+    .card.open .card-desc { display: block; }
+
+    .card-desc p {
+      color: #c0c6e0;
+      font-size: 0.97rem;
+      line-height: 1.9;
+      margin-bottom: 12px;
+    }
+
+    .card-desc p:last-child { margin-bottom: 0; }
+
+    /* Code snippet */
+    .code-box {
+      background: #080a12;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-top: 16px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.85rem;
+      line-height: 1.7;
+      direction: ltr;
+      text-align: left;
+      overflow-x: auto;
+    }
+
+    .tag    { color: #e06c75; }
+    .attr   { color: #e5c07b; }
+    .val    { color: #98c379; }
+    .text   { color: #abb2bf; }
+
+    /* Arrow */
+    .arrow {
+      margin-right: auto;
+      font-size: 0.75rem;
+      color: var(--muted);
+      transition: transform 0.25s;
+    }
+    .card.open .arrow { transform: rotate(90deg); }
+
+    /* Footer */
+    footer {
+      margin-top: 60px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      animation: fadeUp 0.6s 0.4s ease both;
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes expand {
+      from { opacity: 0; transform: translateY(-6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .card:nth-child(1) { animation-delay: 0.1s; }
+    .card:nth-child(2) { animation-delay: 0.2s; }
+    .card:nth-child(3) { animation-delay: 0.3s; }
+    .card:nth-child(4) { animation-delay: 0.35s; }
+  </style>
+</head>
+<body>
+
+<div class="wrapper">
+
+  <header>
+    <div class="badge">مبتدئ • Beginner</div>
+    <h1>تعلّم لغة HTML</h1>
+    <p>اضغط على أي بطاقة لعرض الشرح الكامل</p>
+  </header>
+
+  <div class="cards">
+
+    <!-- Card 1 -->
+    <div class="card" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="icon">🌐</div>
+        <span class="card-title">ما هي لغة HTML؟</span>
+        <span class="card-tag">أساسي</span>
+        <span class="arrow">▶</span>
+      </div>
+      <div class="card-desc">
+        <p>
+          HTML هي اختصار لـ <strong>HyperText Markup Language</strong>، وهي اللغة الأساسية لبناء صفحات الويب.
+          تُستخدم لتنظيم المحتوى على الصفحة مثل العناوين والنصوص والصور والروابط.
+        </p>
+        <p>
+          HTML ليست لغة برمجة بالمعنى الكامل، بل هي لغة توصيف — تُخبر المتصفح بكيفية عرض المحتوى.
+        </p>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="card" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="icon">🏷️</div>
+        <span class="card-title">ما هي الـ Tags؟</span>
+        <span class="card-tag">مفهوم</span>
+        <span class="arrow">▶</span>
+      </div>
+      <div class="card-desc">
+        <p>
+          الـ Tags هي الوحدات الأساسية في HTML. كل tag تُكتب داخل أقواس زاوية
+          وعادةً تأتي بشكل زوجي: tag افتتاحية وأخرى إغلاقية.
+        </p>
+        <div class="code-box">
+          <span class="tag">&lt;h1&gt;</span><span class="text"> مرحباً بالعالم </span><span class="tag">&lt;/h1&gt;</span><br/>
+          <span class="tag">&lt;p&gt;</span><span class="text"> هذا نص عادي </span><span class="tag">&lt;/p&gt;</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="card" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="icon">📄</div>
+        <span class="card-title">هيكل صفحة HTML</span>
+        <span class="card-tag">بنية</span>
+        <span class="arrow">▶</span>
+      </div>
+      <div class="card-desc">
+        <p>
+          كل صفحة HTML لها هيكل ثابت يتضمن جزأين رئيسيين:
+          <strong>head</strong> (معلومات الصفحة) و <strong>body</strong> (المحتوى الظاهر).
+        </p>
+        <div class="code-box">
+          <span class="tag">&lt;!DOCTYPE html&gt;</span><br/>
+          <span class="tag">&lt;html&gt;</span><br/>
+          &nbsp;&nbsp;<span class="tag">&lt;head&gt;</span><br/>
+          &nbsp;&nbsp;&nbsp;&nbsp;<span class="tag">&lt;title&gt;</span><span class="text">اسم الصفحة</span><span class="tag">&lt;/title&gt;</span><br/>
+          &nbsp;&nbsp;<span class="tag">&lt;/head&gt;</span><br/>
+          &nbsp;&nbsp;<span class="tag">&lt;body&gt;</span><br/>
+          &nbsp;&nbsp;&nbsp;&nbsp;<span class="tag">&lt;h1&gt;</span><span class="text">أهلاً!</span><span class="tag">&lt;/h1&gt;</span><br/>
+          &nbsp;&nbsp;<span class="tag">&lt;/body&gt;</span><br/>
+          <span class="tag">&lt;/html&gt;</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="card" onclick="toggle(this)">
+      <div class="card-header">
+        <div class="icon">🔗</div>
+        <span class="card-title">الروابط والصور</span>
+        <span class="card-tag">عملي</span>
+        <span class="arrow">▶</span>
+      </div>
+      <div class="card-desc">
+        <p>
+          يمكنك إضافة روابط بـ tag الـ <strong>&lt;a&gt;</strong> وإضافة صور بـ <strong>&lt;img&gt;</strong>.
+          هذه الـ tags تستخدم <em>attributes</em> (خصائص) لتحديد الوجهة أو المصدر.
+        </p>
+        <div class="code-box">
+          <span class="tag">&lt;a </span><span class="attr">href=</span><span class="val">"https://google.com"</span><span class="tag">&gt;</span><span class="text">اضغط هنا</span><span class="tag">&lt;/a&gt;</span><br/><br/>
+          <span class="tag">&lt;img </span><span class="attr">src=</span><span class="val">"صورة.jpg"</span> <span class="attr">alt=</span><span class="val">"وصف"</span><span class="tag"> /&gt;</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    موقع تجريبي مبتدئ • بُني بـ HTML &amp; CSS خالص
+  </footer>
+
+</div>
+
+<script>
+  function toggle(card) {
+    const isOpen = card.classList.contains('open');
+    document.querySelectorAll('.card').forEach(c => c.classList.remove('open'));
+    if (!isOpen) card.classList.add('open');
+  }
+</script>
+
+</body>
+</html>
